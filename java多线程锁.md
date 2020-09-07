@@ -35,11 +35,17 @@ Java创建类的实例对象内部由一个指向类对象的指针，类对象�
 
 
 ## ReentrantLock锁
-又称AQS算法，基于自旋、LockSupport类、cas算法（complete and swap比较与交换算法）、queque队列四个关键技术实现。
+基于自旋、LockSupport类、cas算法（complete and swap比较与交换算法）、queque队列四个关键技术实现。
 自旋用于没有获取锁的线程处于等待状态；
 Lockisupport工具类用于将等待的线程休眠，让出cpu，并且唤醒指定的线程，通过unpart唤醒指定线程，Thread线程对象的modify方法是随机唤醒的；
 cas算法保证多个线程同时进入一个同步块时只有一个线程能成功获取到锁
 queue队列保存处于休眠状态的锁，先进入的线程最先被唤醒
+
+ReentrantLock内部定义了AQS(AbstractQueuedSynchronizer)工具类，是依赖该工具类实现的锁。包含公平锁与非公平锁，通过传入的参数决定，
+传ture表示使用公平锁，默认采用的非公平锁。
+区分：当一个线程执行完，释放锁的那一刻，突然有新线程来获取锁了，这时等待队列中还有排队获取锁的线程，
+如果新的线程直接抢锁不排队，就视为非公平锁；如果新线程都到等待队列排队执行，则为公平锁
+
 
 ## cas比较与交换算法
 遵循MESI缓存一致性协议，具体做法大致为：
